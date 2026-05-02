@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Maliniar - Identity Forge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Roboto:wght@400;700;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Bungee&family=Righteous&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <style>
+        body {
+            background: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255, 123, 0, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(35, 165, 89, 0.05), transparent 25%);
+        }
+
+        /* Top Navigation */
+        .forge-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .forge-brand {
+            font-family: 'Bungee', cursive;
+            font-size: 24px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .forge-brand svg {
+            color: var(--accent-color);
+        }
+
+        .back-home {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #b9bbbe;
+            text-decoration: none;
+            font-weight: 800;
+            font-family: 'Nunito', sans-serif;
+            background: #1e252d;
+            padding: 10px 20px;
+            border-radius: 12px;
+            transition: 0.2s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .back-home:hover {
+            color: #fff;
+            background: #2b333e;
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .forge-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 400px 600px;
+            justify-content: center;
+            gap: 50px;
+            align-items: start;
+            width: 100%;
+        }
+
+        /* --- LEFT: LIVE PREVIEW CARD --- */
+        .preview-pane {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .discord-card {
+            background: var(--surface-color);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .discord-card:hover { transform: translateY(-10px); }
+
+        .d-banner {
+            height: 140px;
+            background: #FF7B00;
+            transition: background 0.3s;
+        }
+
+        .d-avatar-wrapper {
+            position: relative;
+            padding: 0 24px;
+            margin-top: -50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .d-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 8px solid var(--surface-color);
+            background: var(--bg-color);
+            position: relative;
+            z-index: 2;
+        }
+
+        .d-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .d-status {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 24px;
+            height: 24px;
+            background: #23a559;
+            border: 5px solid var(--surface-color);
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        .d-badges {
+            display: flex;
+            gap: 6px;
+            background: #090b0e;
+            padding: 6px 12px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .d-badges svg { color: var(--accent-color); width: 18px; height: 18px;}
+
+        .d-info { padding: 20px 24px 30px 24px; }
+        .d-name {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.1;
+            word-break: break-word;
+            font-family: 'Nunito', sans-serif;
+        }
+        .d-username { font-size: 15px; color: var(--text-secondary); font-weight: 600; margin-top: 6px; }
+        
+        .d-bio-card {
+            background: var(--bg-color);
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 20px;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        .d-bio-card h4 { font-size: 11px; text-transform: uppercase; font-weight: 900; color: var(--text-secondary); margin-bottom: 8px; letter-spacing: 1px; }
+        .d-bio-text { color: var(--text-primary); font-size: 14px; font-weight: 600; line-height: 1.6; white-space: pre-wrap; }
+
+        .save-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 900;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(145deg, #FF7B00, #FF4500);
+            color: #fff;
+            box-shadow: 0 8px 0 #CC3700;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 24px;
+            letter-spacing: 1px;
+        }
+        .save-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 0 #CC3700; }
+        .save-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #CC3700; }
+
+        /* --- RIGHT: CONTROLS PANE --- */
+        .controls-pane {
+            background: var(--surface-color);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .controls-pane h2 {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .controls-pane h2 span { color: var(--accent-color); }
+
+        .form-group { margin-bottom: 30px; }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 900;
+            color: #8e9297;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .form-input {
+            width: 100%;
+            background: var(--bg-color);
+            border: 2px solid rgba(255,255,255,0.05);
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-size: 15px;
+            color: #fff;
+            font-weight: 600;
+            transition: 0.3s;
+            font-family: 'Nunito', sans-serif;
+        }
+        .form-input:focus { border-color: var(--accent-color); outline: none; background: #000; box-shadow: 0 0 0 4px rgba(255, 123, 0, 0.1); }
+
+        /* Avatar Picker */
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            align-items: center;
+        }
+
+        .avatar-option {
+            min-width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            object-fit: cover;
+            opacity: 0.5;
+            filter: grayscale(50%);
+        }
+        .avatar-option:hover {
+            transform: scale(1.1);
+            opacity: 0.8;
+            filter: grayscale(0%);
+        }
+        .avatar-option.selected {
+            transform: scale(1.15);
+            border-color: var(--accent-color);
+            opacity: 1;
+            filter: grayscale(0%);
+            box-shadow: 0 10px 20px rgba(255, 123, 0, 0.3);
+        }
+
+        .upload-btn {
+            min-width: 65px;
+            height: 65px;
+            border-radius: 50%; 
+            background: var(--surface-color);
+            border: 2px dashed #4f545c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #b9bbbe;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+        /* Perfectly centered svg inside upload-btn */
+        .upload-btn svg {
+            width: 28px;
+            height: 28px;
+            display: block;
+            margin: auto;
+            transform: translateY(2px);
+        }
+        .upload-btn:hover { 
+            border-color: var(--accent-color); 
+            color: var(--accent-color);
+            background: #2b333e;
+            transform: scale(1.05);
+        }
+
+        /* Font Buttons */
+        .font-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
+        }
+        .font-btn {
+            background: #090b0e;
+            border: 2px solid rgba(255,255,255,0.05);
+            color: #b9bbbe;
+            padding: 14px 0;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 800;
+            transition: 0.3s;
+            font-size: 13px;
+            text-align: center;
+        }
+        .font-btn:hover { background: #1a2028; color: #fff; border-color: rgba(255,255,255,0.1); }
+        .font-btn.selected {
+            background: var(--accent-color);
+            color: #000;
+            border-color: var(--accent-color);
+            box-shadow: 0 4px 15px rgba(255, 123, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Custom Color Palette */
+        .color-palette { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+        .color-swatch { 
+            width: 36px; 
+            height: 36px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            border: 2px solid transparent; 
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .color-swatch:hover { transform: scale(1.15); }
+        .color-swatch.selected { border-color: #fff; transform: scale(1.2); box-shadow: 0 0 15px rgba(255,255,255,0.6); z-index: 2;}
+
+        @media (max-width: 900px) {
+            .forge-container { grid-template-columns: 1fr; gap: 40px; }
+            .preview-pane { position: static; order: -1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Nav -->
+    <nav class="forge-nav">
+        <a href="index.html" class="forge-brand">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 22h20L12 2zm0 3.8l6.2 14.2H5.8L12 5.8z"/></svg>
+            MALINIAR
+        </a>
+        <a href="index.html" class="back-home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+            Home
+        </a>
+    </nav>
+
+    <div class="forge-container">
+        
+        <!-- LEFT: Preview Pane -->
+        <div class="preview-pane">
+            <div class="discord-card">
+                <div class="d-banner" id="preview-banner"></div>
+                
+                <div class="d-avatar-wrapper">
+                    <div class="d-avatar">
+                        <img id="preview-avatar" src="images/luffy.png" alt="Avatar">
+                        <div class="d-status"></div>
+                    </div>
+                    
+                    <div class="d-badges">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" title="Maliniar Member"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                    </div>
+                </div>
+
+                <div class="d-info">
+                    <h1 class="d-name" id="preview-name">Loading...</h1>
+                    <p class="d-username" id="preview-username">@username</p>
+
+                    <div class="d-bio-card">
+                        <h4>About Me</h4>
+                        <div class="d-bio-text" id="preview-bio">Loading bio...</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="save-btn" onclick="submitForge()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+                Forge Identity
+            </button>
+        </div>
+
+        <!-- RIGHT: Controls Pane -->
+        <div class="controls-pane">
+            <h2>Customize <span>Identity</span></h2>
+
+            <form id="profile-form-internal">
+                <!-- Avatar -->
+                <div class="form-group">
+                    <label>Profile Picture</label>
+                    <div class="avatar-grid">
+                        <!-- Redesigned Upload Button -->
+                        <label class="upload-btn" title="Upload from Device">
+                            <input type="file" id="custom-avatar-upload" accept="image/*" style="display: none;" onchange="handleFileUpload(event)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </label>
+                        <img src="images/luffy.png" class="avatar-option selected" onclick="selectAvatar(this)">
+                        <img src="images/zoro.png" class="avatar-option" onclick="selectAvatar(this)">
+                        <img src="images/sanji.png" class="avatar-option" onclick="selectAvatar(this)">
+                        <img src="images/shanks.png" class="avatar-option" onclick="selectAvatar(this)">
+                        <img src="images/guts.png" class="avatar-option" onclick="selectAvatar(this)">
+                        <img src="images/grifth.png" class="avatar-option" onclick="selectAvatar(this)">
+                        <img src="images/subaru.png" class="avatar-option" onclick="selectAvatar(this)">
+                        <img src="images/Emilia.png" class="avatar-option" onclick="selectAvatar(this)">
+                        <img src="images/IMU.png" class="avatar-option" onclick="selectAvatar(this)">
+                        <img src="images/kaska.png" class="avatar-option" onclick="selectAvatar(this)">
+                        <img src="images/rem&ram.png" class="avatar-option" onclick="selectAvatar(this)">
+                    </div>
+                </div>
+
+                <!-- Banner Color -->
+                <div class="form-group">
+                    <label>Banner Theme</label>
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <input type="color" id="banner-color-input" value="#FF7B00" style="width: 54px; height: 54px; border: none; border-radius: 14px; cursor: pointer; background: none; padding: 0;" oninput="updatePreview(); clearSwatchSelection();">
+                        <input type="text" class="form-input" id="banner-hex" value="#FF7B00" oninput="document.getElementById('banner-color-input').value = this.value; updatePreview(); clearSwatchSelection();" style="flex: 1; font-family: monospace; font-size: 16px;">
+                    </div>
+                    <div class="color-palette">
+                        <div class="color-swatch selected" style="background: #FF7B00;" onclick="selectSwatch(this, '#FF7B00')"></div>
+                        <div class="color-swatch" style="background: #FF3B30;" onclick="selectSwatch(this, '#FF3B30')"></div>
+                        <div class="color-swatch" style="background: #23a559;" onclick="selectSwatch(this, '#23a559')"></div>
+                        <div class="color-swatch" style="background: #5865F2;" onclick="selectSwatch(this, '#5865F2')"></div>
+                        <div class="color-swatch" style="background: #FEE75C;" onclick="selectSwatch(this, '#FEE75C')"></div>
+                        <div class="color-swatch" style="background: #EB459E;" onclick="selectSwatch(this, '#EB459E')"></div>
+                        <div class="color-swatch" style="background: #ffffff;" onclick="selectSwatch(this, '#ffffff')"></div>
+                        <div class="color-swatch" style="background: #111418;" onclick="selectSwatch(this, '#111418')"></div>
+                    </div>
+                </div>
+
+                <!-- Display Name -->
+                <div class="form-group">
+                    <label>Display Name</label>
+                    <input type="text" id="full_name" class="form-input" placeholder="e.g. The Void Walker" oninput="updatePreview()">
+                </div>
+
+                <!-- Font Style -->
+                <div class="form-group">
+                    <label>Typography</label>
+                    <div class="font-selector">
+                        <button type="button" class="font-btn selected" style="font-family: 'Nunito'" onclick="selectFont(this, 'Nunito')">Nunito</button>
+                        <button type="button" class="font-btn" style="font-family: 'Outfit'" onclick="selectFont(this, 'Outfit')">Outfit</button>
+                        <button type="button" class="font-btn" style="font-family: 'Inter'" onclick="selectFont(this, 'Inter')">Inter</button>
+                        <button type="button" class="font-btn" style="font-family: 'Press Start 2P'; font-size: 8px;" onclick="selectFont(this, '\'Press Start 2P\'')">Minecraft</button>
+                        <button type="button" class="font-btn" style="font-family: 'Bungee'" onclick="selectFont(this, 'Bungee')">Blocky</button>
+                        <button type="button" class="font-btn" style="font-family: 'Righteous'" onclick="selectFont(this, 'Righteous')">Righteous</button>
+                        <button type="button" class="font-btn" style="font-family: 'Cinzel Decorative'" onclick="selectFont(this, '\'Cinzel Decorative\'')">Fantasy</button>
+                    </div>
+                </div>
+
+                <!-- Bio -->
+                <div class="form-group">
+                    <label>About Me (Bio)</label>
+                    <textarea id="bio" class="form-input" rows="4" placeholder="Your anime journey starts here..." oninput="updatePreview()"></textarea>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Toast & Loader Containers -->
+    <div id="toast-container"></div>
+    <script src="auth.js"></script>
+    <script>
+        let currentFont = 'Nunito';
+        let currentAvatar = 'images/luffy.png';
+
+        function selectSwatch(swatchEl, hexColor) {
+            document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('selected'));
+            swatchEl.classList.add('selected');
+            document.getElementById('banner-color-input').value = hexColor;
+            updatePreview();
+        }
+
+        function clearSwatchSelection() {
+            document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('selected'));
+        }
+
+        function selectAvatar(imgElement) {
+            document.querySelectorAll('.avatar-option').forEach(el => el.classList.remove('selected'));
+            imgElement.classList.add('selected');
+            currentAvatar = imgElement.src;
+            updatePreview();
+        }
+
+        function selectFont(btnElement, fontName) {
+            document.querySelectorAll('.font-btn').forEach(el => el.classList.remove('selected'));
+            btnElement.classList.add('selected');
+            currentFont = fontName;
+            updatePreview();
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if(typeof showLoader === 'function') showLoader();
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentAvatar = e.target.result;
+                    // Deselect other avatars
+                    document.querySelectorAll('.avatar-option').forEach(el => el.classList.remove('selected'));
+                    updatePreview();
+                    if(typeof hideLoader === 'function') hideLoader();
+                }
+                reader.onerror = function() {
+                    if(typeof hideLoader === 'function') hideLoader();
+                    showToast('Error reading file', 'error');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updatePreview() {
+            // Update Banner
+            const color = document.getElementById('banner-color-input').value;
+            document.getElementById('banner-hex').value = color;
+            document.getElementById('preview-banner').style.background = color;
+
+            // Update Avatar
+            document.getElementById('preview-avatar').src = currentAvatar;
+
+            // Update Name & Font
+            const name = document.getElementById('full_name').value || 'User';
+            const nameEl = document.getElementById('preview-name');
+            nameEl.innerText = name;
+            nameEl.style.fontFamily = currentFont;
+
+            // Update Bio
+            const bio = document.getElementById('bio').value || 'No bio provided yet. Update your bio to let others know who you are.';
+            document.getElementById('preview-bio').innerText = bio;
+        }
+
+        function submitForge() {
+            // Temporary hidden form to pass validation of auth.js
+            let proxyForm = document.getElementById('profile-form');
+            if(!proxyForm) {
+                proxyForm = document.createElement('form');
+                proxyForm.id = 'profile-form';
+                proxyForm.style.display = 'none';
+                document.body.appendChild(proxyForm);
+                
+                // Re-attach event listener since auth.js binds on load
+                proxyForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const full_name = document.getElementById('full_name').value;
+                    const bio = document.getElementById('bio').value;
+                    const avatar = currentAvatar;
+                    const profile_font = currentFont;
+                    const banner_color = document.getElementById('banner-color-input').value || '#FF7B00';
+
+                    const token = localStorage.getItem('token');
+                    if(typeof showLoader !== 'undefined') showLoader();
+                    try {
+                        const res = await fetch(`${API_BASE_URL}/api/profile`, {
+                            method: 'PUT',
+                            headers: { 
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${token}`
+                            },
+                            body: JSON.stringify({ full_name, bio, avatar, profile_font, banner_color })
+                        });
+                        const data = await res.json();
+                        if(typeof hideLoader !== 'undefined') hideLoader();
+                        
+                        if (res.ok) {
+                            showToast('Identity forged successfully!', 'success');
+                            loadProfileData(); 
+                            // If they arrived from registration, redirect them after a delay
+                            if (document.referrer && document.referrer.includes('register.html')) {
+                                setTimeout(() => window.location.href = 'index.html', 1500); 
+                            }
+                        } else {
+                            showToast(data.error || 'Failed to update profile', 'error');
+                        }
+                    } catch (err) {
+                        if(typeof hideLoader !== 'undefined') hideLoader();
+                        console.error(err);
+                        showToast('Error updating profile.', 'error');
+                    }
+                });
+            }
+            const fakeEvent = new Event('submit', { cancelable: true });
+            proxyForm.dispatchEvent(fakeEvent);
+        }
+
+        // Initialize preview on load
+        document.addEventListener('DOMContentLoaded', () => {
+            if(typeof loadProfileData === 'function') {
+                loadProfileData().then(() => {
+                    updatePreview();
+                });
+            } else {
+                updatePreview();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Maliniar - Anime Hub</title>
+    <meta name="description" content="Deep and powerful anime episode analysis platform.">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Roboto:wght@400;700;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Bungee&family=Righteous&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+<body>
+
+    <header>
+        <div class="nav-wrapper">
+            <div class="logo-container">
+                <img src="images/logo.png" alt="Maliniar Logo" id="main-logo">
+            </div>
+            <nav class="top-nav">
+                <!-- Home -->
+                <div class="nav-item active" data-tab="home">
+                    <span>Home</span>
+                </div>
+                <!-- Anime & Manga -->
+                <div class="nav-item" data-tab="series">
+                    <span>Anime & Manga</span>
+                </div>
+                <!-- Characters -->
+                <div class="nav-item" data-tab="characters">
+                    <span>Characters</span>
+                </div>
+                <!-- About -->
+                <div class="nav-item" data-tab="profile">
+                    <span>About</span>
+                </div>
+            </nav>
+        </div>
+
+        <div class="header-actions" style="display: flex; align-items: center; gap: 16px;">
+            
+            <!-- Auth Buttons Container -->
+            <div class="auth-buttons-container" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;">
+                <!-- Reddish-Gold Sign Up Button -->
+                <a href="register.html" class="nav-item" style="text-decoration: none; background: linear-gradient(145deg, #FF7B00, #FF4500); color: #fff; box-shadow: 0 4px 0 #CC3700; padding: 6px 12px; display: flex; gap: 6px; font-size: 12px; border-radius: 12px; justify-content: center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                        <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    <span>Sign Up</span>
+                </a>
+
+                <!-- Red Login Button -->
+                <a href="login.html" class="nav-item" style="text-decoration: none; background: linear-gradient(145deg, #FF3B30, #C0392B); color: #fff; box-shadow: 0 4px 0 #922B21; padding: 6px 12px; display: flex; gap: 6px; font-size: 12px; border-radius: 12px; justify-content: center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                        <path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/>
+                    </svg>
+                    <span>Login</span>
+                </a>
+            </div>
+
+            <label class="switch" id="theme-switch">
+                <input id="checkbox" type="checkbox" />
+                <span class="slider">
+                    <div class="star star_1"></div>
+                    <div class="star star_2"></div>
+                    <div class="star star_3"></div>
+                    <svg viewBox="0 0 16 16" class="cloud_1 cloud">
+                        <path
+                            transform="matrix(.77976 0 0 .78395-299.99-418.63)"
+                            fill="#fff"
+                            d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"
+                        ></path>
+                    </svg>
+                </span>
+            </label>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Mighty Hero Section (Only Image Allowed) -->
+        <section class="mighty-hero">
+            <div class="mighty-text">
+                <h1>DECODE<br><span class="highlight">EVERY</span><br>FRAME</h1>
+                <p>Welcome to Maliniar. The world's most powerful platform for deep, frame-by-frame anime analysis, character psychology, and hidden symbolism. No fluff. Just raw, unadulterated insight.</p>
+                <button class="btn btn-primary">Enter the Void</button>
+            </div>
+            <div class="mighty-image-container">
+                <!-- Frame around the announcement/mascot image as requested -->
+                <div class="mighty-frame">
+                    <img src="images/mascot.png" alt="Maliniar Mascot" class="mighty-mascot static-mascot">
+                </div>
+            </div>
+        </section>
+
+        <!-- Mighty Stats/Features (Text Only, No Emojis, No Images) -->
+        <section class="mighty-stats">
+            <div class="stat-box">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Pure Analysis</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">Deep</span>
+                <span class="stat-label">Psychological Breakdowns</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">Zero</span>
+                <span class="stat-label">Surface Level Fluff</span>
+            </div>
+        </section>
+        <!-- Data Representation / Metrics -->
+        <section class="metrics-section">
+            <div class="metrics-container">
+                <div class="metric-card">
+                    <div class="svg-progress">
+                        <svg viewBox="0 0 36 36" class="circular-chart yellow">
+                            <path class="circle-bg"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path class="circle"
+                                stroke-dasharray="98, 100"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <text x="18" y="20.35" class="percentage">98%</text>
+                        </svg>
+                    </div>
+                    <h3>Analysis Depth</h3>
+                </div>
+
+                <div class="metric-card">
+                    <div class="svg-progress">
+                        <svg viewBox="0 0 36 36" class="circular-chart blue">
+                            <path class="circle-bg"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path class="circle"
+                                stroke-dasharray="95, 100"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <text x="18" y="20.35" class="percentage">95%</text>
+                        </svg>
+                    </div>
+                    <h3>Psychology Accuracy</h3>
+                </div>
+
+                <div class="metric-card">
+                    <div class="svg-progress">
+                        <svg viewBox="0 0 36 36" class="circular-chart green">
+                            <path class="circle-bg"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path class="circle"
+                                stroke-dasharray="99, 100"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <text x="18" y="20.35" class="percentage">99%</text>
+                        </svg>
+                    </div>
+                    <h3>Frames Decoded</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- freeCodeCamp Certificate Badge -->
+        <section class="certification-section">
+            <div class="fcc-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="fcc-icon">
+                    <path fill="#000000" stroke="#FFC800" stroke-width="0.5" d="M11.66 2.03c.31-.18.7.07.7.43.01.69.1 1.39.29 2.06.67 2.37 2.55 4.1 4.54 5.3 1.13.69 1.85 1.93 1.85 3.26 0 4.14-3.36 7.5-7.5 7.5S4 17.22 4 13.08c0-1.41.4-2.73 1.09-3.85C5.95 8.11 9.01 5.98 11.66 2.03z"/>
+                </svg>
+                <div class="fcc-text">
+                    <h4>freeCodeCamp</h4>
+                    <p>Certified Developer</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with Copyrights and Social Links -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="copyright-section">
+                <h2>LOKI_FANS</h2>
+                <p>&copy; 2026 All Rights Reserved.</p>
+            </div>
+            <div class="social-links">
+                <!-- Discord Icon -->
+                <a href="#" class="social-btn discord" aria-label="Discord">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36">
+                        <path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a67.55,67.55,0,0,1-10.87,5.19,77.7,77.7,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.31,60,73.31,53s5-12.74,11.43-12.74S96.3,46,96.19,53,91.08,65.69,84.69,65.69Z"/>
+                    </svg>
+                </a>
+                <!-- X (Twitter) Icon -->
+                <a href="#" class="social-btn x-twitter" aria-label="X">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1227">
+                        <path fill="currentColor" d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/>
+                    </svg>
+                </a>
+                <!-- TikTok Icon -->
+                <a href="#" class="social-btn tiktok" aria-label="TikTok">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2859 3333">
+                        <path fill="currentColor" d="M2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0ZM2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0ZM2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0ZM2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0ZM2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0ZM2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0ZM2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0ZM2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0C2081 0 2081 0 2081 0ZM1436 0H2081C2081 0 2081 0 2081 0C2081 334 2252 645 2505 848C2611 933 2732 999 2859 1045V1684C2684 1632 2516 1546 2374 1432C2266 1346 2167 1248 2081 1141V2336C2081 2886 1634 3333 1083 3333C533 3333 86 2886 86 2336C86 1785 533 1339 1083 1339C1149 1339 1213 1345 1276 1358V1958C1214 1937 1149 1925 1083 1925C856 1925 672 2109 672 2336C672 2562 856 2746 1083 2746C1309 2746 1493 2562 1493 2336V0H1436Z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
